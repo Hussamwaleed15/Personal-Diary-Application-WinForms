@@ -1,0 +1,27 @@
+CREATE OR REPLACE PROCEDURE Get_All_Diaries (
+    p_cursor OUT SYS_REFCURSOR
+) AS
+BEGIN
+    OPEN p_cursor FOR 
+    SELECT d.EntryID, d.UserID, u.Username, d.Title, d.Content, d.EntryDate, d.Keywords
+    FROM DiaryEntries d
+    INNER JOIN Users u ON d.UserID = u.UserID;
+END;
+/
+
+CREATE OR REPLACE PROCEDURE GetDiaryEntryDetails (
+    d_id IN NUMBER,
+    d_userid OUT NUMBER, 
+    d_title OUT VARCHAR2,
+    d_content OUT VARCHAR2,
+    d_date OUT DATE,
+    d_keyword OUT VARCHAR2,
+    d_username OUT VARCHAR2
+) AS
+BEGIN
+    SELECT d.UserID, d.Title, d.Content, d.EntryDate, d.Keywords, u.Username
+    INTO d_userid, d_title, d_content, d_date, d_keyword, d_username
+    FROM DiaryEntries d
+    INNER JOIN Users u ON d.UserID = u.UserID
+    WHERE d.EntryID = d_id;
+END;

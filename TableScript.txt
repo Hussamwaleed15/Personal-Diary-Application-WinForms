@@ -1,0 +1,100 @@
+CREATE TABLE Users (
+    UserID NUMBER PRIMARY KEY,
+    Username VARCHAR2(50) UNIQUE NOT NULL,
+    Password VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE DiaryEntries (
+    EntryID NUMBER PRIMARY KEY,
+    UserID NUMBER NOT NULL,
+    Title VARCHAR2(100),
+    Content VARCHAR2(1000),
+    Keywords VARCHAR2(100),
+    EntryDate DATE,
+    CONSTRAINT fk_user_entries 
+        FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
+
+CREATE TABLE Reminders (
+    ReminderID NUMBER PRIMARY KEY,
+    UserID NUMBER NOT NULL,
+    ReminderText VARCHAR2(200),
+    ReminderDate DATE,
+    CONSTRAINT fk_user_reminders 
+        FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
+
+
+INSERT INTO Users VALUES (1, 'Ahmed', 'pass1234');
+INSERT INTO Users VALUES (2, 'Mona', 'mona5678');
+INSERT INTO Users VALUES (3, 'Ali', 'ali11111');
+INSERT INTO Users VALUES (4, 'Sara', 'sara2222');
+INSERT INTO Users VALUES (5, 'Omar', 'omar3333');
+INSERT INTO Users VALUES (6, 'Laila', 'laila444');
+INSERT INTO Users VALUES (7, 'Youssef', 'yousef55');
+INSERT INTO Users VALUES (8, 'Nour', 'nour6666');
+INSERT INTO Users VALUES (9, 'Khaled', 'khaled77');
+INSERT INTO Users VALUES (10, 'Mariam', 'mariam88');
+
+
+INSERT INTO DiaryEntries 
+VALUES (1, 1, 'My Day', 'Today was great', 'fun', TO_DATE('2026-04-01','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (2, 2, 'College Life', 'Studied databases today', 'study', TO_DATE('2026-04-02','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (3, 3, 'Trip', 'Visited Alexandria', 'travel', TO_DATE('2026-04-03','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (4, 4, 'Workout', 'Went to the gym', 'fitness', TO_DATE('2026-04-04','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (5, 5, 'Shopping', 'Bought new clothes', 'mall', TO_DATE('2026-04-05','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (6, 1, 'Birthday', 'Celebrated with friends', 'party', TO_DATE('2026-04-06','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (7, 2, 'Reading', 'Finished a novel', 'books', TO_DATE('2026-04-07','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (8, 3, 'Cooking', 'Tried a new recipe', 'food', TO_DATE('2026-04-08','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (9, 4, 'Football Match', 'Played with friends', 'sports', TO_DATE('2026-04-09','YYYY-MM-DD'));
+
+INSERT INTO DiaryEntries 
+VALUES (10, 5, 'Movie Night', 'Watched a comedy movie', 'fun', TO_DATE('2026-04-10','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (1, 1, 'Write diary tonight', TO_DATE('2026-05-01','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (2, 2, 'Submit assignment', TO_DATE('2026-05-02','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (3, 3, 'Doctor appointment', TO_DATE('2026-05-03','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (4, 4, 'Call friend', TO_DATE('2026-05-04','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (5, 5, 'Buy groceries', TO_DATE('2026-05-05','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (6, 1, 'Gym session', TO_DATE('2026-05-06','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (7, 2, 'Team meeting', TO_DATE('2026-05-07','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (8, 3, 'Read book', TO_DATE('2026-05-08','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (9, 4, 'Pay bills', TO_DATE('2026-05-09','YYYY-MM-DD'));
+
+INSERT INTO Reminders 
+VALUES (10, 5, 'Family dinner', TO_DATE('2026-05-10','YYYY-MM-DD'));
+
+Commit;
