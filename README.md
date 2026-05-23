@@ -26,3 +26,14 @@ A Windows Forms desktop application for managing a personal diary. Users can wri
 5. Build and run (F5).
 
 ## 📁 Project Structure
+Personal-Diary-Application-WinForms/
+├── WindowsFormsApp1/ # Main project (forms, code)
+├── Scripts/ # SQL scripts (tables, stored procedures)
+├── WindowsFormsApp1.sln
+├── README.md
+└── .gitignore
+
+## 🔮 Future Improvements
+- Add rich text formatting (RTF).
+- Export entries to PDF.
+- Cloud backup.
